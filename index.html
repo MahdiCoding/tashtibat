@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دفتر التشطيبات</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#14586b">
+<meta name="claude:search" content="دفتر لمتابعة مصاريف تشطيب الشقق: تضيف كل شقة، وتسجل بنود السباكة والكهرباء وغيرها والمرتجعات، ويحسب الإجمالي تلقائياً. Apartment finishing expense tracker.">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e9edee;--card:#fff;--ink:#17262d;--mute:#596a72;--line:#c9d3d6;--brand:#14586b;--on:#fff;--tape:#f2b705;--ret:#1d7a46;--bad:#b3362b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#10191d;--card:#1a272d;--ink:#e8eff1;--mute:#9db0b8;--line:#31434b;--brand:#6fc0d6;--on:#08222a;--ret:#6fd398;--bad:#ff8f82}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#10191d;--card:#1a272d;--ink:#e8eff1;--mute:#9db0b8;--line:#31434b;--brand:#6fc0d6;--on:#08222a;--ret:#6fd398;--bad:#ff8f82}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.6 Alexandria,Tahoma,sans-serif}
+main{max-width:720px;margin:auto;padding:16px}
+h1{font-size:1.4rem;margin:0 0 12px}h2{font-size:1.05rem;margin:22px 0 8px}
+.total,.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.total{border-top:8px solid var(--tape)}.total b{display:block;font-size:2rem;font-weight:800}
+small{color:var(--mute)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:grid;gap:2px;font-size:.85rem;color:var(--mute);min-width:0}.wide{grid-column:1/-1}
+input,select,button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:8px 10px;min-width:0;width:100%}
+button{cursor:pointer;width:auto}
+.main{background:var(--brand);color:var(--on);border:0;font-weight:600}
+:focus-visible{outline:3px solid var(--tape)}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.row>div{min-width:0;overflow-wrap:anywhere}
+.apt{width:100%;text-align:start;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
+.apt[aria-pressed=true]{border:2px solid var(--brand);font-weight:600}
+.ret{color:var(--ret)}.acts button{font-size:.75rem;padding:2px 8px}.del{color:var(--bad)}
+#msg{color:var(--bad);margin:8px 0}
+dialog{width:min(720px,100%);max-width:100%;height:100%;max-height:100%;margin:auto;border:0;padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--bg);color:var(--ink)}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}header h2{margin:0}
+.big{width:100%;padding:14px;margin:12px 0}#apts .apt,#oc{padding:14px}
+#apts .apt,#oc{cursor:pointer}#oc{background:#f2b705;color:#17262d;border:0;border-bottom:4px solid #a87d00;font-weight:800;font-size:1.05rem}#oc:active{transform:translateY(2px)}#oc span:first-child::after{content:" ‹"}
+.it{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;border:1px solid var(--line);border-radius:8px;padding:8px;margin:6px 0}.it .n{grid-column:1/-1}.it b{grid-column:1/3}
+.inv{position:fixed;top:0;left:-10000px;direction:rtl}.pg{width:794px;height:1123px;overflow:hidden;padding:40px;background:#fff;color:#111;font-size:13px}.pg h1{color:#14586b;margin:0}.pg p{margin:2px 0}.pg table{width:100%;border-collapse:collapse;margin-top:14px}.pg th,.pg td{border:1px solid #bbb;padding:5px 7px;text-align:right}.pg th{background:#e9edee}.pg .s td{background:#f6f6f6}.pg .g td{background:#f2b705;font-weight:800;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<h1>دفتر التشطيبات</h1>
+<div class="total"><small id="tl">إجمالي المصروف على كل الشقق</small><b id="sum">…</b><small id="sub"></small><div id="cust"></div></div>
+<div id="msg" class="msg" role="status">جاري التحميل…</div>
+<button type="button" class="main big" id="ne">+ سجّل مصروف أو مرتجع</button>
+<button type="button" class="apt" id="oc"><span>العهد</span><span id="cs"></span></button>
+<h2>الشقق</h2>
+<p><small>دوس على الشقة تشوف تفاصيلها</small></p>
+<div id="apts"></div>
+<button type="button" id="na">+ شقة جديدة</button>
+<h2>نسخة احتياطية</h2>
+<p><small>البيانات على الجهاز ده بس. احفظ نسخة كل أسبوع وابعتها لنفسك.</small></p>
+<button type="button" id="ex">حفظ نسخة</button>
+<label>استرجاع نسخة<input type="file" id="im" accept=".json,application/json"></label>
+</main>
+<dialog id="da"><header><h2><span id="dt"></span></h2><button type="button" onclick="this.closest('dialog').close()">إغلاق</button></header><div class="msg" role="status"></div><div class="total"><b id="dsum"></b><small id="dsub"></small></div><button type="button" class="main big" id="ne2">+ سجّل بند</button><div class="acts" id="aacts"></div><h2>حسب نوع التشطيب</h2><div id="cats"></div><h2>إجمالي كل خامة</h2><div id="mats"></div><h2>البنود</h2><label>عرض نوع معين<select id="filter"></select></label><div id="list"></div></dialog>
+<dialog id="dc"><header><h2>العهد</h2><button type="button" onclick="this.closest('dialog').close()">إغلاق</button></header><div class="msg" role="status"></div><div id="custs"></div><h2 id="ct">عهدة جديدة</h2><form id="cf" class="box">
+<label class="wide">اسم العهدة<input name="note" placeholder="مثلاً: عهدة شقة المعادي أو عهدة أول الشهر"></label>
+<label>المبلغ المستلم<input name="amount" inputmode="decimal" required></label>
+<label>تاريخ الاستلام<input name="date" type="date" required></label>
+<button class="main wide" id="csave">إضافة عهدة</button>
+</form></dialog>
+<dialog id="dn"><header><h2>بيانات الشقة</h2><button type="button" onclick="this.closest('dialog').close()">إغلاق</button></header><div class="msg" role="status"></div><form id="af" class="box">
+<label>اسم الشقة أو العميل<input name="name" required></label>
+<label>المكان<input name="place"></label>
+<button class="main wide" id="asave">إضافة شقة</button>
+</form></dialog>
+<dialog id="de"><header><h2>تسجيل بند</h2><button type="button" onclick="this.closest('dialog').close()">إغلاق</button></header><div class="msg" role="status"></div><form id="ef" class="box">
+<label class="wide">الشقة<select name="apt" required></select></label>
+<label class="wide">من أنهي عهدة<select name="cust" required></select></label>
+<label>العملية<select name="kind"><option value="out">مصروف</option><option value="ret">مرتجع (يتخصم)</option></select></label>
+
+<label>نوع التشطيب<select name="cat"></select></label>
+<label>خامات ولا مصنعية<select name="type"><option>خامات</option><option>مصنعية</option><option>خامات ومصنعية</option><option>نقل ومصاريف</option></select></label>
+<div class="wide"><small>لو خامات بالعدد، املا الخانات دي والمبلغ هيتحسب لوحده</small><div id="rows"></div><button type="button" id="ar">+ خامة كمان</button><datalist id="names"></datalist></div>
+<label class="wide">المبلغ بالجنيه<input name="amount" inputmode="decimal" required></label>
+<label class="wide" id="lw">المصنعية (لوحدها، لو فيه)<input name="labor" inputmode="decimal" placeholder="أجرة الصنايعي"></label>
+<label class="wide">التفاصيل<input name="note" placeholder="مثلاً: مواسير وقطع حمام"></label>
+<label>التاريخ<input name="date" type="date" required></label>
+<button class="main" id="save">إضافة البند</button>
+<button type="button" id="cancel" class="wide" hidden>إلغاء التعديل</button>
+</form></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous">$("#ex").onclick=()=>{const a=el("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(items)],{type:"application/json"}));a.download="tashteeb-"+today()+".json";a.click()};
+$("#im").onchange=async ev=>{try{const d=JSON.parse(await ev.target.files[0].text());if(!Object.values(d).every(v=>v&&(v.t=="apt"||v.t=="entry")))throw 0;local({...items,...d});say("النسخة رجعت.")}catch(e){say("الملف ده مش نسخة سليمة.")}ev.target.value=""};
+navigator.storage?.persist?.();
+navigator.serviceWorker?.register("sw.js");
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous"></script>
+<script>
+async function invoice(b){
+ const a=items[sel],l=all("entry").filter(e=>e.apt==sel&&e.kind!="in").sort((x,y)=>x.date.localeCompare(y.date)||x.at-y.at);
+ if(!l.length){say("مفيش بنود على الشقة دي لسه.");$("#da").scrollTop=0;return}
+ b.disabled=true;b.textContent="جاري تجهيز الفاتورة…";
+ const box=el("div","","inv");document.body.append(box);
+ try{
+  const pages=[];let page,body;
+  const tr=(c,tag)=>{const r=el("tr");c.forEach(t=>r.append(el(tag||"td",String(t))));return r};
+  const newPage=()=>{page=el("div","","pg");page.append(el("h1","فاتورة تشطيب"),el("p","الشقة: "+a.name+(a.place?" - "+a.place:"")),el("p","التاريخ: "+today()));const t=el("table");body=el("tbody");body.append(tr(["التاريخ","البيان","العدد","السعر","المبلغ"],"th"));t.append(body);page.append(t);box.append(page);pages.push(page)};
+  const fit=n=>{body.append(n);if(page.scrollHeight>1123){n.remove();newPage();body.append(n)}};
+  newPage();
+  l.forEach(e=>fit(tr([e.date,(e.kind=="ret"?"مرتجع - ":"")+e.cat+(e.note?": "+e.note:""),e.qty||"",e.price?money(e.price):"",money(val(e))])));
+  const by={};l.forEach(e=>by[e.cat]=(by[e.cat]||0)+val(e));
+  Object.entries(by).forEach(([c,n])=>{const r=tr(["إجمالي "+c,money(n)]);r.className="s";r.firstChild.colSpan=4;fit(r)});
+  const r=tr(["الإجمالي الكلي",money(total(l))]);r.className="g";r.firstChild.colSpan=4;fit(r);
+  await document.fonts.ready;
+  const pdf=new jspdf.jsPDF({unit:"px",format:[794,1123],hotfixes:["px_scaling"]});
+  for(let i=0;i<pages.length;i++){const c=await html2canvas(pages[i],{scale:2,backgroundColor:"#fff",height:1123,width:794});if(i)pdf.addPage([794,1123]);pdf.addImage(c.toDataURL("image/jpeg",.92),"JPEG",0,0,794,1123)}
+  const data=pdf.output("blob"),filename="فاتورة-"+a.name.replace(/[\\\/:*?"<>|]/g," ")+"-"+today()+".pdf";
+  if(window.claude){const d=await window.claude.use("downloads");if(!d)throw 0;await d.save({filename,data})}
+  else{const k=el("a");k.href=URL.createObjectURL(data);k.download=filename;k.click()}
+  say("");
+ }catch(e){say("الفاتورة ماتحفظتش. جرّب تاني.");$("#da").scrollTop=0}
+ box.remove();b.disabled=false;b.textContent="فاتورة PDF";
+}
+const say=t=>document.querySelectorAll(".msg").forEach(e=>e.textContent=t);
+const CATS="سباكة,كهرباء,إنارة ونجف,هدم وتكسير,مباني,محارة,عزل,أرضيات وسيراميك,بورسلين,رخام وجرانيت,باركيه,خشب ونجارة,أبواب,مطابخ,دواليب ودريسنج,ألوميتال وشبابيك,زجاج ومرايات,حدادة,جبس بورد وديكور,نقاشة ودهانات,ورق حائط,أدوات صحية,تكييف,غاز,دش وإنترنت وكاميرات,نقل وتشوين,رفع ردش ونظافة,أخرى".split(",");
+const $=s=>document.querySelector(s),ef=$("#ef"),af=$("#af");
+let items={},sel="",editE="",editA="",col=null,ready=false;
+const opt=(v,t)=>new Option(t||v,v);
+CATS.forEach(c=>{ef.cat.add(opt(c));});
+$("#filter").add(opt("","كل الأنواع"));CATS.forEach(c=>$("#filter").add(opt(c)));
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+ef.date.value=today();
+const money=n=>n.toLocaleString("ar-EG",{maximumFractionDigits:2})+" ج.م";
+const num=s=>parseFloat(s.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/٫/g,".").replace(/[,٬\s]/g,""));
+const val=e=>e.kind=="in"?0:e.kind=="ret"?-e.amount:e.amount;
+const got=l=>l.reduce((s,e)=>s+(e.kind=="in"?e.amount:0),0);
+function sync(){const c=ef.kind.value=="in";ef.apt.required=!c;ef.cat.disabled=ef.type.disabled=c;if(ef.apt.options[0])ef.apt.options[0].text=c?"عهدة عامة لكل الشقق":ef.apt.options.length>1?"اختار الشقة":"ضيف شقة الأول"}
+const all=t=>Object.entries(items).filter(([,v])=>v.t==t).map(([id,v])=>({id,...v}));
+const total=l=>l.reduce((s,e)=>s+val(e),0);
+function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
+function btn(text,fn,cls){const b=el("button",text,cls);b.type="button";b.onclick=()=>fn(b);return b}
+function confirmBtn(fn){return btn("حذف",b=>{if(b.dataset.ok)fn();else{b.dataset.ok=1;b.textContent="اضغط تاني للتأكيد"}},"del")}
+
+function render(){
+ const apts=all("apt"),entries=all("entry").filter(e=>e.kind!="in");
+ const custs=all("entry").filter(e=>e.kind=="in").sort((a,b)=>b.date.localeCompare(a.date)||b.at-a.at);
+ const used=c=>total(entries.filter(e=>e.cust==c)),cname=c=>(c.note||"عهدة")+" ("+c.date+")";
+ if(!apts.some(a=>a.id==sel))sel="";
+ const mine=entries.filter(e=>!sel||e.apt==sel);
+ $("#tl").textContent=sel?"إجمالي المصروف على "+items[sel].name:"إجمالي المصروف على كل الشقق";
+ $("#sum").textContent=money(total(mine));
+ const back=-total(mine.filter(e=>e.kind=="ret"));
+ $("#sub").textContent="مصروفات "+money(total(mine)+back)+"، مرتجعات "+money(back);
+ const left=got(custs)-custs.reduce((s,c)=>s+used(c.id),0);
+ $("#cust").replaceChildren(el("div","إجمالي العهد المستلمة "+money(got(custs))),el("b",(left<0?"صرفت زيادة عن العهدة ":"الباقي من العهد ")+money(Math.abs(left)),left<0?"del":"ret"));
+ $("#custs").replaceChildren(...custs.map(c=>{
+  const r=el("div","","row"),info=el("div"),side=el("div","","acts"),l=c.amount-used(c.id);
+  info.append(el("div",cname(c)),el("small","المستلم "+money(c.amount)+"، المصروف "+money(used(c.id))));
+  side.append(el("div",(l<0?"زيادة ":"باقي ")+money(Math.abs(l)),l<0?"del":"ret"),btn("تعديل",()=>{editC=c.id;cf.note.value=c.note;cf.amount.value=c.amount;cf.date.value=c.date;$("#csave").textContent="حفظ العهدة";cf.scrollIntoView()}),confirmBtn(()=>drop(c.id)));
+  r.append(info,side);return r}));
+ const keepC=ef.cust.value;
+ ef.cust.replaceChildren(opt("","اختار العهدة"),opt("-","من غير عهدة (من جيبي)"),...custs.map(c=>opt(c.id,cname(c)+"، باقي "+money(c.amount-used(c.id)))));
+ ef.cust.value=keepC;if(ef.cust.selectedIndex<0)ef.cust.value="";
+ const keep=ef.apt.value;
+ ef.apt.replaceChildren(opt("",apts.length?"اختار الشقة":"ضيف شقة الأول"),...apts.map(a=>opt(a.id,a.name+(a.place?" - "+a.place:""))));
+ ef.apt.value=items[keep]?keep:sel;
+ sync();
+ $("#apts").replaceChildren(...[{id:"",name:"كل الشقق"},...apts].map(a=>{
+  const b=btn("",()=>{sel=a.id;render();$("#da").showModal()},"apt");
+    b.append(el("span",a.name+(a.place?" - "+a.place:"")),el("span",money(total(entries.filter(e=>!a.id||e.apt==a.id)))));return b}));
+ $("#aacts").replaceChildren();
+ if(sel)$("#aacts").append(btn("فاتورة PDF",invoice,"main"),btn("تعديل بيانات الشقة",()=>{editA=sel;af.name.value=items[sel].name;af.place.value=items[sel].place;$("#asave").textContent="حفظ الشقة";$("#dn").showModal()}),confirmBtn(async()=>{const id=sel;for(const {id:eid,...e} of entries.filter(e=>e.apt==id))if(!await(e.kind=="in"?put(eid,{...e,apt:""}):drop(eid)))return;if(await drop(id))$("#da").close()}));
+ $("#dt").textContent=sel?items[sel].name:"كل الشقق";
+ $("#dsum").textContent=$("#sum").textContent;$("#dsub").textContent=$("#sub").textContent;
+ $("#cs").textContent="الباقي "+money(left);
+ const by={};mine.filter(e=>e.kind!="in").forEach(e=>by[e.cat]=(by[e.cat]||0)+val(e));
+ $("#cats").replaceChildren(...Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([c,n])=>{const r=el("div","","row");r.append(el("span",c),el("b",money(n)));return r}));
+ const mats={};mine.filter(e=>e.qty).forEach(e=>{const m=mats[e.cat+": "+e.note]||={q:0,n:0},g=e.kind=="ret"?-1:1;m.q+=g*e.qty;m.n+=g*e.amount});
+ $("#mats").replaceChildren(...Object.entries(mats).map(([k,m])=>{const r=el("div","","row");r.append(el("div",k+" (العدد "+m.q.toLocaleString("ar-EG")+")"),el("b",money(m.n)));return r}));
+ $("#names").replaceChildren(...[...new Set(entries.filter(e=>e.qty).map(e=>e.note))].map(n=>opt(n)));
+ const wage=total(mine.filter(e=>e.type=="مصنعية"));
+ if(wage){const r=el("div","","row");r.append(el("span","منهم مصنعية"),el("b",money(wage)));$("#cats").append(r)}
+ const f=$("#filter").value;
+ const shown=mine.filter(e=>!f||e.cat==f).sort((a,b)=>b.date.localeCompare(a.date)||b.at-a.at);
+ $("#list").replaceChildren(...shown.map(e=>{
+  const r=el("div","","row"),info=el("div"),side=el("div","","acts");
+  info.append(el("div",(e.kind=="in"?"عهدة من الشركة":e.cat)+(e.note?": "+e.note:"")+(e.qty?" ("+e.qty+" × "+money(e.price)+")":"")),el("small",[items[e.apt]?.name,items[e.cust]?cname(items[e.cust]):"من غير عهدة",e.type,e.date].filter(Boolean).join("، ")));
+  side.append(el("div",(e.kind=="ret"?"مرتجع ":"")+money(e.amount),e.kind=="ret"?"ret":""),btn("تعديل",()=>{editE=e.id;for(const k of ["cust","apt","kind","amount","cat","type","note","date"])ef[k].value=e[k];sync();$("#save").textContent="حفظ التعديل";$("#cancel").hidden=false;setRows(e);$("#de").showModal()}),confirmBtn(()=>drop(e.id)));
+  r.append(info,side);return r}));
+ if(!shown.length)$("#list").append(el("p","لسه مفيش بنود."));
+}
+function resetE(){editE="";ef.amount.value=ef.note.value="";ef.date.value=today();$("#save").textContent="إضافة البند";$("#cancel").hidden=true}
+function resetA(){editA="";af.reset();$("#asave").textContent="إضافة شقة"}
+const fail=()=>{say("الحفظ ماتمش. تأكد من النت وجرب تاني.")};
+function local(next){localStorage.setItem("tashteeb",JSON.stringify(next));items=next;render()}
+async function put(id,data){try{if(!ready)throw 0;if(col){await col.doc(id).set(data);items={...items,[id]:data};render()}else local({...items,[id]:data});col&&say("");return true}catch(e){fail();return false}}
+async function drop(id){try{if(col){await col.doc(id).delete();const n={...items};delete n[id];items=n;render()}else{const n={...items};delete n[id];local(n)}if(editE==id)resetE();return true}catch(e){fail();return false}}
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+
+const rows=$("#rows"),q=(r,k)=>r.querySelector("[data-k="+k+"]");
+const filled=()=>[...rows.children].map(r=>({r,name:q(r,"name").value.trim(),qty:num(q(r,"qty").value),price:num(q(r,"price").value),any:["name","qty","price"].some(k=>q(r,k).value.trim())})).filter(x=>x.any);
+const cost=x=>Math.round(x.qty*x.price*100)/100||0;
+function calc(){const l=filled();for(const r of rows.children){const x=l.find(x=>x.r==r);r.querySelector("b").textContent=x?"= "+money(cost(x)):""}
+ const was=ef.amount.readOnly;ef.amount.readOnly=ef.note.disabled=!!l.length;
+ if(l.length)ef.amount.value=Math.round(l.reduce((s,x)=>s+cost(x),0)*100)/100;else if(was)ef.amount.value=""}
+const labor=()=>ef.labor.value.trim();
+function need(){ef.amount.required=!labor()}
+function addRow(e){const r=el("div","","it");
+ for(const [k,t] of [["name","الخامة، مثلاً مفتاح ٢٠ أمبير"],["qty","العدد"],["price","سعر الواحدة"]]){const i=el("input","",k=="name"?"n":"");i.dataset.k=k;i.placeholder=t;i.setAttribute("aria-label",t);if(k=="name")i.setAttribute("list","names");else i.inputMode="decimal";if(e)i.value=k=="name"?e.note:e[k];i.oninput=calc;r.append(i)}
+ q(r,"name").onchange=()=>{const last=all("entry").filter(x=>x.qty&&x.note==q(r,"name").value.trim()).sort((a,b)=>b.at-a.at)[0];if(last&&!q(r,"price").value){q(r,"price").value=last.price;calc()}};
+ r.append(btn("حذف",()=>{r.remove();if(!rows.children.length)addRow();calc()},"del"),el("b"));rows.append(r)}
+function setRows(e){rows.replaceChildren();addRow(e?.qty?e:null);$("#ar").hidden=$("#lw").hidden=!!e;ef.labor.value="";need();calc()}
+ef.labor.oninput=need;
+$("#ar").onclick=()=>addRow();
+setRows();
+ef.onsubmit=async ev=>{ev.preventDefault();
+ const l=filled();
+ if(l.some(x=>!x.name||!(x.qty>0)||!(x.price>0))){say("كمّل اسم الخامة والعدد والسعر لكل سطر.");$("#de").scrollTop=0;return}
+ const amount=num(ef.amount.value),lab=labor()?num(labor()):0;
+ const main=l.length||ef.amount.value.trim();
+ if(labor()&&!(lab>0)){say("اكتب مبلغ مصنعية صحيح.");ef.labor.focus();return}
+ if((main||!lab)&&!(amount>0)){say("اكتب مبلغ صحيح أكبر من صفر.");ef.amount.focus();return}
+ $("#save").disabled=true;
+ const d={t:"entry",cust:ef.cust.value,apt:ef.apt.value,kind:ef.kind.value,cat:ef.cat.value,type:ef.type.value,date:ef.date.value,at:items[editE]?.at||Date.now()};
+ let ok=true;
+ const note=ef.note.value.trim();
+ if(!l.length){if(main){ok=await put(editE||newId(),{...d,amount,note});if(ok)ef.amount.value=""}}
+ else{for(const x of l){ok=await put(editE||newId(),{...d,type:"خامات",amount:cost(x),note:x.name,qty:x.qty,price:x.price});if(!ok)break;x.r.remove()}calc()}
+ if(ok&&lab)ok=await put(newId(),{...d,type:"مصنعية",amount:lab,note:main?"مصنعية":note||"مصنعية"});
+ if(ok)$("#de").close();
+ $("#save").disabled=false};
+const cf=$("#cf");let editC="";cf.date.value=today();
+cf.onsubmit=async ev=>{ev.preventDefault();
+ const amount=num(cf.amount.value);
+ if(!(amount>0)){say("اكتب مبلغ عهدة صحيح.");return}
+ $("#csave").disabled=true;
+ if(await put(editC||newId(),{t:"entry",kind:"in",apt:"",cat:"عهدة",type:"",amount,note:cf.note.value.trim(),date:cf.date.value,at:items[editC]?.at||Date.now()})){editC="";cf.reset();cf.date.value=today();$("#csave").textContent="إضافة عهدة"}
+ $("#csave").disabled=false};
+af.onsubmit=async ev=>{ev.preventDefault();
+ const id=editA||newId();$("#asave").disabled=true;
+ if(await put(id,{t:"apt",name:af.name.value.trim(),place:af.place.value.trim()})){$("#dn").close()}
+ $("#asave").disabled=false};
+$("#cancel").onclick=()=>$("#de").close();
+$("#de").onclose=()=>{resetE();ef.kind.value="out";setRows();sync()};
+$("#dn").onclose=resetA;
+$("#da").onclose=()=>{sel="";$("#filter").value="";render()};
+$("#oc").onclick=()=>$("#dc").showModal();
+$("#na").onclick=()=>$("#dn").showModal();
+$("#ne").onclick=$("#ne2").onclick=()=>{say("");if(sel)ef.apt.value=sel;$("#de").showModal()};
+ef.kind.onchange=sync;
+$("#filter").onchange=render;
+
+(async()=>{
+ let db=null,id=null;
+ try{db=await window.claude?.use("db");const user=await window.claude?.use("user");id=user&&await user.id()}catch(e){}
+ if(db&&id){
+  col=db.collection("data/users/"+id);
+  col.onSnapshot(s=>{items=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));ready=true;say("");render()},()=>{say("مش قادر أحمّل البيانات. اقفل الصفحة وافتحها تاني.")});
+ }else{
+  try{items=JSON.parse(localStorage.getItem("tashteeb"))||{};ready=true;say("البيانات محفوظة على الجهاز ده بس.")}catch(e){say("الحفظ مش متاح في المتصفح ده.")}
+  render();
+ }
+})();
+</script>
+</body>
+</html>
