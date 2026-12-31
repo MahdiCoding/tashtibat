@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>دفتر التشطيبات</title>
-<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#14586b">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#3f6f64">
 <meta name="claude:search" content="دفتر لمتابعة مصاريف تشطيب الشقق: تضيف كل شقة، وتسجل بنود السباكة والكهرباء وغيرها والمرتجعات، ويحسب الإجمالي تلقائياً. Apartment finishing expense tracker.">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -36,6 +36,38 @@ header{display:flex;justify-content:space-between;align-items:center;gap:8px;mar
 #apts .apt,#oc{cursor:pointer}#oc{background:#f2b705;color:#17262d;border:0;border-bottom:4px solid #a87d00;font-weight:800;font-size:1.05rem}#oc:active{transform:translateY(2px)}#oc span:first-child::after{content:" ‹"}
 .it{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;border:1px solid var(--line);border-radius:8px;padding:8px;margin:6px 0}.it .n{grid-column:1/-1}.it b{grid-column:1/3}
 .inv{position:fixed;top:0;left:-10000px;direction:rtl}.pg{width:794px;height:1123px;overflow:hidden;padding:40px;background:#fff;color:#111;font-size:13px}.pg h1{color:#14586b;margin:0}.pg p{margin:2px 0}.pg table{width:100%;border-collapse:collapse;margin-top:14px}.pg th,.pg td{border:1px solid #bbb;padding:5px 7px;text-align:right}.pg th{background:#e9edee}.pg .s td{background:#f6f6f6}.pg .g td{background:#f2b705;font-weight:800;font-size:15px}
+.nav{padding:14px;border:2px solid var(--brand);font-weight:800}
+/* pro */
+:root{--bg:#f4f6f8;--card:#fff;--ink:#14213a;--mute:#64748b;--line:#e2e8f0;--brand:#1e3a5f;--on:#fff;--tape:#d99a1e}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0d1420;--card:#162032;--ink:#e6edf7;--mute:#94a3b8;--line:#27354d;--brand:#8db4e8;--on:#0d1420}}
+:root[data-theme=dark]{--bg:#0d1420;--card:#162032;--ink:#e6edf7;--mute:#94a3b8;--line:#27354d;--brand:#8db4e8;--on:#0d1420}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:10px;align-content:start}main>*{grid-column:1/-1;min-width:0}
+h1{font-size:1.25rem;border-inline-start:5px solid var(--tape);padding-inline-start:10px}h2{color:var(--mute);font-size:.95rem;font-weight:600}
+.total,.box{border-radius:16px;box-shadow:0 1px 3px #0f172a14}
+main>.total{background:linear-gradient(135deg,#1e3a5f,#10233d);color:#fff;border:0;padding:20px}
+main>.total small{color:#c3d3ea}main>.total b{color:#fff}main>.total b.del{color:#ffb4a9}main>.total b.ret{color:#9be7bb}main>.total #cust{margin-top:10px;padding-top:10px;border-top:1px solid #ffffff30}main>.total #cust b{display:inline;font-size:1.1rem}
+input,select,button{border-radius:10px;padding:10px 12px}
+.main{box-shadow:0 2px 8px #1e3a5f33}
+main>#oc,main>#ox,main>#os{grid-column:auto;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;text-align:center;gap:2px;margin:0;padding:12px 6px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--brand);border-bottom-width:1px;border-radius:14px;font-size:1rem;box-shadow:0 2px 6px #0f172a14;overflow-wrap:anywhere}
+main>#oc{border-top-color:var(--tape)}#oc span:first-child::after{content:none}
+.nav span+span,#oc span+span{font-size:.75rem;font-weight:400;color:var(--mute)}
+#apts .apt{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 3px #0f172a0f}
+#apts .apt span:last-child{font-weight:800;color:var(--brand)}
+/* calm + effects */
+:root{--bg:#f3f1ec;--card:#fdfcf9;--ink:#2c3a36;--mute:#6b7a74;--line:#e3ded3;--brand:#3f6f64;--on:#fff;--tape:#c99a55}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141a19;--card:#1d2624;--ink:#dfe7e3;--mute:#97a8a2;--line:#2e3b37;--brand:#8cc0b0;--on:#12201c}}
+:root[data-theme=dark]{--bg:#141a19;--card:#1d2624;--ink:#dfe7e3;--mute:#97a8a2;--line:#2e3b37;--brand:#8cc0b0;--on:#12201c}
+main>.total{background:linear-gradient(135deg,#456f65,#2f514a);box-shadow:0 8px 20px #2f514a40}
+main>.total small{color:#d5e5df}.main{box-shadow:0 4px 12px #3f6f6440}
+button{transition:transform .15s,box-shadow .2s,filter .2s}
+button:active{transform:scale(.96)}
+@media(hover:hover){button:hover{filter:brightness(1.05);box-shadow:0 6px 16px #2c3a3626}main>#oc:hover,main>#ox:hover,main>#os:hover,#apts .apt:hover{transform:translateY(-3px)}}
+input,select{transition:border-color .2s,box-shadow .2s}input:focus,select:focus{border-color:var(--brand);box-shadow:0 0 0 3px #3f6f6433}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@keyframes sheet{from{opacity:0;transform:translateY(60px)}}
+main>*{animation:up .45s ease both}main>#ne{animation-delay:.08s}main>#oc{animation-delay:.14s}main>#ox{animation-delay:.2s}main>#os{animation-delay:.26s}
+dialog[open]{animation:sheet .3s ease}dialog::backdrop{background:#0006}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -45,6 +77,8 @@ header{display:flex;justify-content:space-between;align-items:center;gap:8px;mar
 <div id="msg" class="msg" role="status">جاري التحميل…</div>
 <button type="button" class="main big" id="ne">+ سجّل مصروف أو مرتجع</button>
 <button type="button" class="apt" id="oc"><span>العهد</span><span id="cs"></span></button>
+<button type="button" class="apt nav" id="ox"><span>المكتب</span><span id="xs"></span></button>
+<button type="button" class="apt nav" id="os"><span>المخزن</span><span id="ss"></span></button>
 <h2>الشقق</h2>
 <p><small>دوس على الشقة تشوف تفاصيلها</small></p>
 <div id="apts"></div>
@@ -52,7 +86,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:8px;mar
 <h2>نسخة احتياطية</h2>
 <p><small>البيانات على الجهاز ده بس. احفظ نسخة كل أسبوع وابعتها لنفسك.</small></p>
 <button type="button" id="ex">حفظ نسخة</button>
-<label>استرجاع نسخة<input type="file" id="im" accept=".json,application/json"></label>
+<label>استرجاع نسخة<input type="file" id="im" accept=".json,.txt,application/json,text/plain"></label>
 </main>
 <dialog id="da"><header><h2><span id="dt"></span></h2><button type="button" onclick="this.closest('dialog').close()">إغلاق</button></header><div class="msg" role="status"></div><div class="total"><b id="dsum"></b><small id="dsub"></small></div><button type="button" class="main big" id="ne2">+ سجّل بند</button><div class="acts" id="aacts"></div><h2>حسب نوع التشطيب</h2><div id="cats"></div><h2>إجمالي كل خامة</h2><div id="mats"></div><h2>البنود</h2><label>عرض نوع معين<select id="filter"></select></label><div id="list"></div></dialog>
 <dialog id="dc"><header><h2>العهد</h2><button type="button" onclick="this.closest('dialog').close()">إغلاق</button></header><div class="msg" role="status"></div><div id="custs"></div><h2 id="ct">عهدة جديدة</h2><form id="cf" class="box">
@@ -61,6 +95,8 @@ header{display:flex;justify-content:space-between;align-items:center;gap:8px;mar
 <label>تاريخ الاستلام<input name="date" type="date" required></label>
 <button class="main wide" id="csave">إضافة عهدة</button>
 </form></dialog>
+<dialog id="dx"><header><h2>مصاريف المكتب</h2><button type="button" onclick="this.closest('dialog').close()">إغلاق</button></header><div class="msg" role="status"></div><form id="xf" class="box"><label>نوع المصروف<select name="cat"></select></label><label>من أنهي عهدة<select name="cust"></select></label><label class="wide">التفاصيل<input name="note" placeholder="مثلاً: مرتب أحمد"></label><label>المبلغ<input name="amount" inputmode="decimal" required></label><label>التاريخ<input name="date" type="date" required></label><button class="main wide">حفظ مصروف المكتب</button></form><div id="xl"></div></dialog>
+<dialog id="ds"><header><h2>المخزن</h2><button type="button" onclick="this.closest('dialog').close()">إغلاق</button></header><div class="msg" role="status"></div><form id="sf" class="box"><label class="wide">اسم البضاعة<input name="note" required></label><label>العدد<input name="qty" inputmode="decimal" required></label><label>سعر الواحدة<input name="price" inputmode="decimal" required></label><label>من أنهي عهدة<select name="cust"></select></label><label>التاريخ<input name="date" type="date" required></label><button class="main wide">حفظ في المخزن</button></form><div id="sl"></div></dialog>
 <dialog id="dn"><header><h2>بيانات الشقة</h2><button type="button" onclick="this.closest('dialog').close()">إغلاق</button></header><div class="msg" role="status"></div><form id="af" class="box">
 <label>اسم الشقة أو العميل<input name="name" required></label>
 <label>المكان<input name="place"></label>
@@ -82,11 +118,7 @@ header{display:flex;justify-content:space-between;align-items:center;gap:8px;mar
 <button type="button" id="cancel" class="wide" hidden>إلغاء التعديل</button>
 </form></dialog>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous">$("#ex").onclick=()=>{const a=el("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(items)],{type:"application/json"}));a.download="tashteeb-"+today()+".json";a.click()};
-$("#im").onchange=async ev=>{try{const d=JSON.parse(await ev.target.files[0].text());if(!Object.values(d).every(v=>v&&(v.t=="apt"||v.t=="entry")))throw 0;local({...items,...d});say("النسخة رجعت.")}catch(e){say("الملف ده مش نسخة سليمة.")}ev.target.value=""};
-navigator.storage?.persist?.();
-navigator.serviceWorker?.register("sw.js");
-</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous"></script>
 <script>
 async function invoice(b){
@@ -124,7 +156,9 @@ $("#filter").add(opt("","كل الأنواع"));CATS.forEach(c=>$("#filter").add
 const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
 ef.date.value=today();
 const money=n=>n.toLocaleString("ar-EG",{maximumFractionDigits:2})+" ج.م";
-const num=s=>parseFloat(s.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/٫/g,".").replace(/[,٬\s]/g,""));
+const num=s=>{let t=s.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/٫/g,".").replace(/[٬\s]/g,"");
+ t=/^[1-9]\d{0,2}([,،]\d{3})+(\.\d+)?$/.test(t)?t.replace(/[,،]/g,""):t.replace(/[,،]/,".");
+ return /^(\d+(\.\d*)?|\.\d+)$/.test(t)?parseFloat(t):NaN};
 const val=e=>e.kind=="in"?0:e.kind=="ret"?-e.amount:e.amount;
 const got=l=>l.reduce((s,e)=>s+(e.kind=="in"?e.amount:0),0);
 function sync(){const c=ef.kind.value=="in";ef.apt.required=!c;ef.cat.disabled=ef.type.disabled=c;if(ef.apt.options[0])ef.apt.options[0].text=c?"عهدة عامة لكل الشقق":ef.apt.options.length>1?"اختار الشقة":"ضيف شقة الأول"}
@@ -132,24 +166,27 @@ const all=t=>Object.entries(items).filter(([,v])=>v.t==t).map(([id,v])=>({id,...
 const total=l=>l.reduce((s,e)=>s+val(e),0);
 function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
 function btn(text,fn,cls){const b=el("button",text,cls);b.type="button";b.onclick=()=>fn(b);return b}
-function confirmBtn(fn){return btn("حذف",b=>{if(b.dataset.ok)fn();else{b.dataset.ok=1;b.textContent="اضغط تاني للتأكيد"}},"del")}
+function confirmBtn(fn,warn){return btn("حذف",b=>{if(b.dataset.ok)fn();else{b.dataset.ok=1;b.textContent=warn||"اضغط تاني للتأكيد"}},"del")}
 
 function render(){
  const apts=all("apt"),entries=all("entry").filter(e=>e.kind!="in");
  const custs=all("entry").filter(e=>e.kind=="in").sort((a,b)=>b.date.localeCompare(a.date)||b.at-a.at);
- const used=c=>total(entries.filter(e=>e.cust==c)),cname=c=>(c.note||"عهدة")+" ("+c.date+")";
+ const office=all("office"),stock=all("stock");
+ const used=c=>total(entries.filter(e=>e.cust==c))+office.filter(e=>e.cust==c).reduce((t,e)=>t+e.amount,0)+stock.filter(e=>e.cust==c).reduce((t,e)=>t+cost(e),0),cname=c=>(c.note||"عهدة")+" ("+c.date+")";
  if(!apts.some(a=>a.id==sel))sel="";
  const mine=entries.filter(e=>!sel||e.apt==sel);
  $("#tl").textContent=sel?"إجمالي المصروف على "+items[sel].name:"إجمالي المصروف على كل الشقق";
  $("#sum").textContent=money(total(mine));
- const back=-total(mine.filter(e=>e.kind=="ret"));
+ const back=-total(mine.filter(e=>e.kind=="ret"))||0;
  $("#sub").textContent="مصروفات "+money(total(mine)+back)+"، مرتجعات "+money(back);
  const left=got(custs)-custs.reduce((s,c)=>s+used(c.id),0);
  $("#cust").replaceChildren(el("div","إجمالي العهد المستلمة "+money(got(custs))),el("b",(left<0?"صرفت زيادة عن العهدة ":"الباقي من العهد ")+money(Math.abs(left)),left<0?"del":"ret"));
  $("#custs").replaceChildren(...custs.map(c=>{
   const r=el("div","","row"),info=el("div"),side=el("div","","acts"),l=c.amount-used(c.id);
   info.append(el("div",cname(c)),el("small","المستلم "+money(c.amount)+"، المصروف "+money(used(c.id))));
-  side.append(el("div",(l<0?"زيادة ":"باقي ")+money(Math.abs(l)),l<0?"del":"ret"),btn("تعديل",()=>{editC=c.id;cf.note.value=c.note;cf.amount.value=c.amount;cf.date.value=c.date;$("#csave").textContent="حفظ العهدة";cf.scrollIntoView()}),confirmBtn(()=>drop(c.id)));
+  side.append(el("div",(l<0?"زيادة ":"باقي ")+money(Math.abs(l)),l<0?"del":"ret"),btn("تعديل",()=>{editC=c.id;cf.note.value=c.note;cf.amount.value=c.amount;cf.date.value=c.date;$("#csave").textContent="حفظ العهدة";cf.scrollIntoView()}),confirmBtn(()=>{
+   if([...entries,...office,...stock].some(e=>e.cust==c.id)){say("مش هينفع تمسح العهدة دي لأن عليها مصاريف. انقل المصاريف لعهدة تانية الأول من زرار تعديل.");$("#dc").scrollTop=0}
+   else drop(c.id)}));
   r.append(info,side);return r}));
  const keepC=ef.cust.value;
  ef.cust.replaceChildren(opt("","اختار العهدة"),opt("-","من غير عهدة (من جيبي)"),...custs.map(c=>opt(c.id,cname(c)+"، باقي "+money(c.amount-used(c.id)))));
@@ -162,10 +199,11 @@ function render(){
   const b=btn("",()=>{sel=a.id;render();$("#da").showModal()},"apt");
     b.append(el("span",a.name+(a.place?" - "+a.place:"")),el("span",money(total(entries.filter(e=>!a.id||e.apt==a.id)))));return b}));
  $("#aacts").replaceChildren();
- if(sel)$("#aacts").append(btn("فاتورة PDF",invoice,"main"),btn("تعديل بيانات الشقة",()=>{editA=sel;af.name.value=items[sel].name;af.place.value=items[sel].place;$("#asave").textContent="حفظ الشقة";$("#dn").showModal()}),confirmBtn(async()=>{const id=sel;for(const {id:eid,...e} of entries.filter(e=>e.apt==id))if(!await(e.kind=="in"?put(eid,{...e,apt:""}):drop(eid)))return;if(await drop(id))$("#da").close()}));
+ if(sel)$("#aacts").append(btn("فاتورة PDF",invoice,"main"),btn("تعديل بيانات الشقة",()=>{editA=sel;af.name.value=items[sel].name;af.place.value=items[sel].place;$("#asave").textContent="حفظ الشقة";$("#dn").showModal()}),confirmBtn(async()=>{const id=sel;for(const {id:eid,...e} of entries.filter(e=>e.apt==id))if(!await(e.kind=="in"?put(eid,{...e,apt:""}):drop(eid)))return;if(await drop(id))$("#da").close()},"اضغط تاني: هيمسح الشقة وكل بنودها"));
  $("#dt").textContent=sel?items[sel].name:"كل الشقق";
  $("#dsum").textContent=$("#sum").textContent;$("#dsub").textContent=$("#sub").textContent;
  $("#cs").textContent="الباقي "+money(left);
+ extra(office,stock,cname,custs);
  const by={};mine.filter(e=>e.kind!="in").forEach(e=>by[e.cat]=(by[e.cat]||0)+val(e));
  $("#cats").replaceChildren(...Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([c,n])=>{const r=el("div","","row");r.append(el("span",c),el("b",money(n)));return r}));
  const mats={};mine.filter(e=>e.qty).forEach(e=>{const m=mats[e.cat+": "+e.note]||={q:0,n:0},g=e.kind=="ret"?-1:1;m.q+=g*e.qty;m.n+=g*e.amount});
@@ -177,8 +215,8 @@ function render(){
  const shown=mine.filter(e=>!f||e.cat==f).sort((a,b)=>b.date.localeCompare(a.date)||b.at-a.at);
  $("#list").replaceChildren(...shown.map(e=>{
   const r=el("div","","row"),info=el("div"),side=el("div","","acts");
-  info.append(el("div",(e.kind=="in"?"عهدة من الشركة":e.cat)+(e.note?": "+e.note:"")+(e.qty?" ("+e.qty+" × "+money(e.price)+")":"")),el("small",[items[e.apt]?.name,items[e.cust]?cname(items[e.cust]):"من غير عهدة",e.type,e.date].filter(Boolean).join("، ")));
-  side.append(el("div",(e.kind=="ret"?"مرتجع ":"")+money(e.amount),e.kind=="ret"?"ret":""),btn("تعديل",()=>{editE=e.id;for(const k of ["cust","apt","kind","amount","cat","type","note","date"])ef[k].value=e[k];sync();$("#save").textContent="حفظ التعديل";$("#cancel").hidden=false;setRows(e);$("#de").showModal()}),confirmBtn(()=>drop(e.id)));
+  info.append(el("div",(e.kind=="in"?"عهدة من الشركة":e.cat)+(e.note?": "+e.note:"")+(e.qty?" ("+e.qty+" × "+money(e.price)+")":"")),el("small",[items[e.apt]?.name,e.sid?"من المخزن":items[e.cust]?cname(items[e.cust]):"من غير عهدة",e.type,e.date].filter(Boolean).join("، ")));
+  side.append(el("div",(e.kind=="ret"?"مرتجع ":"")+money(e.amount),e.kind=="ret"?"ret":""),btn("تعديل",()=>{editE=e.id;for(const k of ["cust","apt","kind","amount","cat","type","note","date"])ef[k].value=e[k];sync();$("#save").textContent="حفظ التعديل";$("#cancel").hidden=false;setRows(e);$("#de").showModal()}),confirmBtn(()=>{if(e.sid&&e.kind=="out"&&Math.round((net(e.sid,e.apt)-(editE==e.id?0:e.qty))*100)<0){say("مش هينفع تمسح السحب ده لأن عليه مرتجع. امسح المرتجع الأول.");$("#da").scrollTop=0}else drop(e.id)}));
   r.append(info,side);return r}));
  if(!shown.length)$("#list").append(el("p","لسه مفيش بنود."));
 }
@@ -187,20 +225,27 @@ function resetA(){editA="";af.reset();$("#asave").textContent="إضافة شقة
 const fail=()=>{say("الحفظ ماتمش. تأكد من النت وجرب تاني.")};
 function local(next){localStorage.setItem("tashteeb",JSON.stringify(next));items=next;render()}
 async function put(id,data){try{if(!ready)throw 0;if(col){await col.doc(id).set(data);items={...items,[id]:data};render()}else local({...items,[id]:data});col&&say("");return true}catch(e){fail();return false}}
-async function drop(id){try{if(col){await col.doc(id).delete();const n={...items};delete n[id];items=n;render()}else{const n={...items};delete n[id];local(n)}if(editE==id)resetE();return true}catch(e){fail();return false}}
+async function drop(id){try{if(col){await col.doc(id).delete();const n={...items};delete n[id];items=n;render()}else{const n={...items};delete n[id];local(n)}if(editE==id)resetE();if(editC==id)resetC();for(const f of [xf,sf])if(edits[f.id]==id){edits[f.id]="";f.reset();f.date.value=today()}return true}catch(e){fail();return false}}
+addEventListener("storage",e=>{if(col||!ready||e.key!="tashteeb")return;try{items=JSON.parse(e.newValue)||{};render()}catch(x){}});
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 
 const rows=$("#rows"),q=(r,k)=>r.querySelector("[data-k="+k+"]");
-const filled=()=>[...rows.children].map(r=>({r,name:q(r,"name").value.trim(),qty:num(q(r,"qty").value),price:num(q(r,"price").value),any:["name","qty","price"].some(k=>q(r,k).value.trim())})).filter(x=>x.any);
+const filled=()=>[...rows.children].map(r=>({r,sid:q(r,"src").value,name:q(r,"name").value.trim(),qty:num(q(r,"qty").value),price:num(q(r,"price").value),any:["name","qty","price"].some(k=>q(r,k).value.trim())})).filter(x=>x.any);
 const cost=x=>Math.round(x.qty*x.price*100)/100||0;
 function calc(){const l=filled();for(const r of rows.children){const x=l.find(x=>x.r==r);r.querySelector("b").textContent=x?"= "+money(cost(x)):""}
  const was=ef.amount.readOnly;ef.amount.readOnly=ef.note.disabled=!!l.length;
- if(l.length)ef.amount.value=Math.round(l.reduce((s,x)=>s+cost(x),0)*100)/100;else if(was)ef.amount.value=""}
+ if(l.length)ef.amount.value=Math.round(l.reduce((s,x)=>s+cost(x),0)*100)/100;else if(was)ef.amount.value="";need()}
 const labor=()=>ef.labor.value.trim();
-function need(){ef.amount.required=!labor()}
+function need(){const l=filled();ef.amount.required=!labor();ef.cust.required=!(l.length&&l.every(x=>x.sid)&&!labor())}
+const remain=id=>Math.round((items[id].qty-all("entry").filter(e=>e.sid==id&&e.id!=editE).reduce((t,e)=>t+(e.kind=="ret"?-e.qty:e.qty),0))*100)/100;
+const net=(sid,apt)=>Math.round(all("entry").filter(e=>e.sid==sid&&(apt===undefined||e.apt==apt)&&e.id!=editE).reduce((t,e)=>t+(e.kind=="ret"?-e.qty:e.qty),0)*100)/100;
+function fillSrc(sel){const v=sel.value||sel.dataset.want||"";sel.replaceChildren(opt("","شراء عادي"),...all("stock").map(x=>opt(x.id,"من المخزن: "+x.note+" (متبقي "+remain(x.id)+")")));sel.value=v;if(sel.selectedIndex<0)sel.value=""}
 function addRow(e){const r=el("div","","it");
  for(const [k,t] of [["name","الخامة، مثلاً مفتاح ٢٠ أمبير"],["qty","العدد"],["price","سعر الواحدة"]]){const i=el("input","",k=="name"?"n":"");i.dataset.k=k;i.placeholder=t;i.setAttribute("aria-label",t);if(k=="name")i.setAttribute("list","names");else i.inputMode="decimal";if(e)i.value=k=="name"?e.note:e[k];i.oninput=calc;r.append(i)}
  q(r,"name").onchange=()=>{const last=all("entry").filter(x=>x.qty&&x.note==q(r,"name").value.trim()).sort((a,b)=>b.at-a.at)[0];if(last&&!q(r,"price").value){q(r,"price").value=last.price;calc()}};
+ const src=el("select","","n");src.dataset.k="src";src.setAttribute("aria-label","مصدر الخامة");src.dataset.want=e?.sid||"";fillSrc(src);r.prepend(src);
+ const lock=()=>{const x=items[src.value];q(r,"name").readOnly=q(r,"price").readOnly=!!x;if(x){q(r,"name").value=x.note;q(r,"price").value=e?.sid==src.value?e.price:x.price}};
+ src.onchange=()=>{if(!src.value)q(r,"name").value=q(r,"price").value="";lock();calc()};lock();
  r.append(btn("حذف",()=>{r.remove();if(!rows.children.length)addRow();calc()},"del"),el("b"));rows.append(r)}
 function setRows(e){rows.replaceChildren();addRow(e?.qty?e:null);$("#ar").hidden=$("#lw").hidden=!!e;ef.labor.value="";need();calc()}
 ef.labor.oninput=need;
@@ -209,6 +254,11 @@ setRows();
 ef.onsubmit=async ev=>{ev.preventDefault();
  const l=filled();
  if(l.some(x=>!x.name||!(x.qty>0)||!(x.price>0))){say("كمّل اسم الخامة والعدد والسعر لكل سطر.");$("#de").scrollTop=0;return}
+ const want={};l.forEach(x=>{if(x.sid)want[x.sid]=(want[x.sid]||0)+x.qty});
+ if(ef.kind.value=="out"&&Object.entries(want).some(([id,n])=>n>remain(id))){say("الكمية المطلوبة أكبر من المتبقي في المخزن.");$("#de").scrollTop=0;return}
+ const old=items[editE],sign=ef.kind.value=="ret"?-1:1,ids=new Set(Object.keys(want));if(old?.sid)ids.add(old.sid);
+ const short=[...ids].some(id=>[ef.apt.value,old?.sid==id?old.apt:ef.apt.value].some(apt=>Math.round((net(id,apt)+(apt==ef.apt.value?sign*(want[id]||0):0))*100)<0));
+ if(short){say("المرتجع للمخزن أكبر من المسحوب على الشقة دي.");$("#de").scrollTop=0;return}
  const amount=num(ef.amount.value),lab=labor()?num(labor()):0;
  const main=l.length||ef.amount.value.trim();
  if(labor()&&!(lab>0)){say("اكتب مبلغ مصنعية صحيح.");ef.labor.focus();return}
@@ -218,16 +268,40 @@ ef.onsubmit=async ev=>{ev.preventDefault();
  let ok=true;
  const note=ef.note.value.trim();
  if(!l.length){if(main){ok=await put(editE||newId(),{...d,amount,note});if(ok)ef.amount.value=""}}
- else{for(const x of l){ok=await put(editE||newId(),{...d,type:"خامات",amount:cost(x),note:x.name,qty:x.qty,price:x.price});if(!ok)break;x.r.remove()}calc()}
+ else{for(const x of l){ok=await put(editE||newId(),{...d,type:"خامات",amount:cost(x),note:x.name,qty:x.qty,price:x.price,sid:x.sid,cust:x.sid?"":d.cust});if(!ok)break;x.r.remove()}calc()}
  if(ok&&lab)ok=await put(newId(),{...d,type:"مصنعية",amount:lab,note:main?"مصنعية":note||"مصنعية"});
  if(ok)$("#de").close();
  $("#save").disabled=false};
+const OFF=["مرتبات","صيانات","أجرة عربيات","مشتريات","إيجار","كهرباء ومياه ونت","ضيافة","أخرى"],xf=$("#xf"),sf=$("#sf");
+OFF.forEach(c=>xf.cat.add(opt(c)));
+const edits={xf:"",sf:""};
+function extra(office,stock,cname,custs){
+ for(const f of [xf,sf]){const v=f.cust.value;f.cust.replaceChildren(opt("","من غير عهدة"),...custs.map(c=>opt(c.id,cname(c))));f.cust.value=v;if(f.cust.selectedIndex<0)f.cust.value=""}
+ rows.querySelectorAll("[data-k=src]").forEach(fillSrc);
+ $("#xs").textContent=money(office.reduce((t,e)=>t+e.amount,0));
+ $("#ss").textContent="قيمة المتبقي "+money(stock.reduce((t,x)=>t+remain(x.id)*x.price,0));
+ const line=(f,x,title,sub,right,del)=>{const r=el("div","","row"),i=el("div"),a=el("div","","acts");i.append(el("div",title),el("small",sub));
+  a.append(el("div",right),btn("تعديل",()=>{edits[f.id]=x.id;for(const n of f.querySelectorAll("[name]"))n.value=x[n.name]??"";f.closest("dialog").scrollTop=0}),confirmBtn(del));r.append(i,a);return r};
+ $("#xl").replaceChildren(...office.sort((a,b)=>b.date.localeCompare(a.date)).map(x=>line(xf,x,x.cat+(x.note?": "+x.note:""),x.date,money(x.amount),()=>drop(x.id))));
+ $("#sl").replaceChildren(...stock.map(x=>line(sf,x,x.note,"متبقي "+remain(x.id)+" من "+x.qty+"، سعر الواحدة "+money(x.price),money(remain(x.id)*x.price),()=>all("entry").some(e=>e.sid==x.id)?say("مش هينفع تمسحها، لأن فيه سحب منها على شقة."):drop(x.id))));
+}
+for(const f of [xf,sf]){const reset=()=>{edits[f.id]="";f.reset();f.date.value=today()};reset();f.closest("dialog").onclose=()=>{reset();say("")};
+ f.onsubmit=async ev=>{ev.preventDefault();
+  const d={t:f==xf?"office":"stock",cust:f.cust.value,note:f.note.value.trim(),date:f.date.value,at:items[edits[f.id]]?.at||Date.now()};
+  if(f==xf)Object.assign(d,{cat:f.cat.value,amount:num(f.amount.value)});else Object.assign(d,{qty:num(f.qty.value),price:num(f.price.value)});
+  if(!(f==xf?d.amount>0:d.qty>0&&d.price>0)){say("اكتب أرقام صحيحة أكبر من صفر.");f.closest("dialog").scrollTop=0;return}
+  const used=f==sf&&edits.sf?net(edits.sf):0;
+  if(used>d.qty){say("العدد أقل من المسحوب من البضاعة دي ("+used+").");f.closest("dialog").scrollTop=0;return}
+  if(await put(edits[f.id]||newId(),d))reset()}}
+$("#ox").onclick=()=>$("#dx").showModal();$("#os").onclick=()=>$("#ds").showModal();
 const cf=$("#cf");let editC="";cf.date.value=today();
+const resetC=()=>{editC="";cf.reset();cf.date.value=today();$("#csave").textContent="إضافة عهدة"};
+$("#dc").onclose=()=>{resetC();say("")};
 cf.onsubmit=async ev=>{ev.preventDefault();
  const amount=num(cf.amount.value);
  if(!(amount>0)){say("اكتب مبلغ عهدة صحيح.");return}
  $("#csave").disabled=true;
- if(await put(editC||newId(),{t:"entry",kind:"in",apt:"",cat:"عهدة",type:"",amount,note:cf.note.value.trim(),date:cf.date.value,at:items[editC]?.at||Date.now()})){editC="";cf.reset();cf.date.value=today();$("#csave").textContent="إضافة عهدة"}
+ if(await put(editC||newId(),{t:"entry",kind:"in",apt:"",cat:"عهدة",type:"",amount,note:cf.note.value.trim(),date:cf.date.value,at:items[editC]?.at||Date.now()}))resetC();
  $("#csave").disabled=false};
 af.onsubmit=async ev=>{ev.preventDefault();
  const id=editA||newId();$("#asave").disabled=true;
@@ -254,6 +328,34 @@ $("#filter").onchange=render;
   render();
  }
 })();
+$("#ex").onclick=async()=>{
+ const btnE=$("#ex"),done=t=>{btnE.textContent=t;setTimeout(()=>btnE.textContent="حفظ نسخة",4000)};
+ const text=JSON.stringify(items),name="tashteeb-"+today();
+ try{
+  if(window.claude){const d=await window.claude.use("downloads");if(!d)throw 0;await d.save({filename:name+".json",data:new Blob([text],{type:"application/json"})});return done("اتحفظت ✓")}
+  const file=new File([text],name+".txt",{type:"text/plain"});
+  if(matchMedia("(pointer:coarse)").matches&&navigator.canShare?.({files:[file]})){
+   try{await navigator.share({files:[file]});return done("اتبعتت ✓")}catch(e){if(e.name=="AbortError")return}
+  }
+  const a=el("a");a.href=URL.createObjectURL(new Blob([text],{type:"application/json"}));a.download=name+".json";document.body.append(a);a.click();a.remove();done("نزّلت الملف، دوّر عليه في التنزيلات")
+ }catch(e){done("الحفظ ماتمش، جرّب تاني")}
+};
+$("#im").onchange=async ev=>{
+ const inp=ev.target,file=inp.files[0];$("#okim")?.remove();if(!file)return;
+ try{const d=JSON.parse(await file.text());
+  if(!d||Array.isArray(d)||!Object.keys(d).length||!Object.values(d).every(v=>v&&["apt","entry","office","stock"].includes(v.t)))throw 0;
+  const k=btn("تأكيد: امسح البيانات الحالية واسترجع النسخة دي",async()=>{k.disabled=true;
+   try{
+    if(col){for(const [id,v] of Object.entries(d))if(!await put(id,v))throw 0;
+     for(const id of Object.keys(items))if(!(id in d)&&!await drop(id))throw 0}
+    else local(d);
+    say("النسخة رجعت.")}catch(e){say("الاسترجاع ماتمش. جرّب تاني.")}
+   k.remove()},"del");
+  k.id="okim";inp.parentElement.after(k);say("");
+ }catch(e){say("الملف ده مش نسخة سليمة.")}
+ inp.value=""};
+navigator.storage?.persist?.();
+navigator.serviceWorker?.register("sw.js");
 </script>
 </body>
 </html>
