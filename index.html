@@ -86,7 +86,7 @@ dialog[open]{animation:sheet .3s ease}dialog::backdrop{background:#0006}
 <h2>نسخة احتياطية</h2>
 <p><small>البيانات على الجهاز ده بس. احفظ نسخة كل أسبوع وابعتها لنفسك.</small></p>
 <button type="button" id="ex">حفظ نسخة</button>
-<label>استرجاع نسخة<input type="file" id="im" accept=".json,application/json"></label>
+<label>استرجاع نسخة<input type="file" id="im" accept=".json,.txt,application/json,text/plain"></label>
 </main>
 <dialog id="da"><header><h2><span id="dt"></span></h2><button type="button" onclick="this.closest('dialog').close()">إغلاق</button></header><div class="msg" role="status"></div><div class="total"><b id="dsum"></b><small id="dsub"></small></div><button type="button" class="main big" id="ne2">+ سجّل بند</button><div class="acts" id="aacts"></div><h2>حسب نوع التشطيب</h2><div id="cats"></div><h2>إجمالي كل خامة</h2><div id="mats"></div><h2>البنود</h2><label>عرض نوع معين<select id="filter"></select></label><div id="list"></div></dialog>
 <dialog id="dc"><header><h2>العهد</h2><button type="button" onclick="this.closest('dialog').close()">إغلاق</button></header><div class="msg" role="status"></div><div id="custs"></div><h2 id="ct">عهدة جديدة</h2><form id="cf" class="box">
@@ -328,7 +328,18 @@ $("#filter").onchange=render;
   render();
  }
 })();
-$("#ex").onclick=()=>{const a=el("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(items)],{type:"application/json"}));a.download="tashteeb-"+today()+".json";a.click()};
+$("#ex").onclick=async()=>{
+ const btnE=$("#ex"),done=t=>{btnE.textContent=t;setTimeout(()=>btnE.textContent="حفظ نسخة",4000)};
+ const text=JSON.stringify(items),name="tashteeb-"+today();
+ try{
+  if(window.claude){const d=await window.claude.use("downloads");if(!d)throw 0;await d.save({filename:name+".json",data:new Blob([text],{type:"application/json"})});return done("اتحفظت ✓")}
+  const file=new File([text],name+".txt",{type:"text/plain"});
+  if(matchMedia("(pointer:coarse)").matches&&navigator.canShare?.({files:[file]})){
+   try{await navigator.share({files:[file]});return done("اتبعتت ✓")}catch(e){if(e.name=="AbortError")return}
+  }
+  const a=el("a");a.href=URL.createObjectURL(new Blob([text],{type:"application/json"}));a.download=name+".json";document.body.append(a);a.click();a.remove();done("نزّلت الملف، دوّر عليه في التنزيلات")
+ }catch(e){done("الحفظ ماتمش، جرّب تاني")}
+};
 $("#im").onchange=async ev=>{
  const inp=ev.target,file=inp.files[0];$("#okim")?.remove();if(!file)return;
  try{const d=JSON.parse(await file.text());
